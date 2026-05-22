@@ -1,0 +1,39 @@
+# Blueprint MARFYL — ajusta nombres de servicios y vincula la base de datos en el dashboard.
+databases:
+  - name: marfyl-db
+    plan: free
+    databaseName: marfyl
+    user: marfyl
+
+services:
+  - type: web
+    name: marfyl-backend
+    runtime: node
+    plan: free
+    buildCommand: >-
+      pnpm install &&
+      pnpm --filter @marfyl/backend exec prisma generate &&
+      pnpm --filter @marfyl/backend build &&
+      cd backend && pnpm exec prisma migrate deploy
+    startCommand: cd backend && node dist/main.js
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: marfyl-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        sync: false
+
+  - type: web
+    name: marfyl-frontend
+    runtime: node
+    plan: free
+    buildCommand: pnpm install && pnpm --filter @marfyl/frontend build
+    startCommand: cd frontend && pnpm start
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        sync: false

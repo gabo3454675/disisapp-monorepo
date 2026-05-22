@@ -7,7 +7,7 @@
  * Requiere Node 18+ (fetch nativo).
  */
 
-const API_BASE = (process.env.SMOKE_API_URL ?? "https://disisapp-monorepo-backend-ymda.onrender.com/api").replace(
+const API_BASE = (process.env.SMOKE_API_URL ?? "http://localhost:3001/api").replace(
   /\/$/,
   "",
 );

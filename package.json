@@ -1,12 +1,16 @@
 {
-  "name": "billing-system-monorepo",
+  "name": "marfyl",
   "version": "1.0.0",
-  "description": "Sistema de Facturación Multi-tenant SaaS B2B",
+  "description": "MARFYL — plataforma SaaS multi-tenant (backend + frontend)",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
-    "build": "pnpm --recursive build",
+    "dev": "pnpm --parallel --filter @marfyl/backend --filter @marfyl/frontend dev",
+    "dev:backend": "pnpm --filter @marfyl/backend dev",
+    "dev:frontend": "pnpm --filter @marfyl/frontend dev",
+    "build": "pnpm --filter @marfyl/backend build && pnpm --filter @marfyl/frontend build",
+    "build:backend": "pnpm --filter @marfyl/backend build",
+    "build:frontend": "pnpm --filter @marfyl/frontend build",
     "lint": "pnpm --recursive lint",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "type-check": "pnpm --recursive type-check",
@@ -14,7 +18,7 @@
     "smoke:prod": "node scripts/smoke-production.mjs"
   },
   "keywords": [
-    "monorepo",
+    "marfyl",
     "saas",
     "b2b",
     "billing",
