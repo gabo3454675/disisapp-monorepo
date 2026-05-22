@@ -69,7 +69,12 @@ Rename-Item -LiteralPath "disisapp-monorepo" -NewName "MARFYL"
 
 Luego abre `MARFYL` como workspace.
 
-## Módulos legacy (opcionales)
+## Migración desde DISIS
 
-El código incluye integraciones heredadas (dispatch/monedero DISIS, inspecciones Davean).  
-Pueden desactivarse en una fase posterior sin afectar el núcleo de facturación e inventario.
+Si tenías tablas `disis_*` o `vehicle_inspections`, aplica migraciones:
+
+```bash
+cd backend && pnpm exec prisma migrate deploy
+```
+
+La migración `20260521120000_remove_legacy_disis_davean` las elimina de la base de datos.

@@ -20,17 +20,6 @@ Dos **Web Services** (backend NestJS + frontend Next.js) y una **PostgreSQL**.
 | `FRONTEND_URL` | URL pública del frontend, ej. `https://marfyl-frontend.onrender.com` |
 | `CORS_ALLOWED_ORIGINS` | *(opcional)* Orígenes extra separados por coma |
 
-### Variables opcionales (módulo dispatch / monedero legacy)
-
-Solo si mantienes un servicio monolito externo:
-
-| Variable | Descripción |
-|----------|-------------|
-| `DISIS_MONOLITH_URL` | URL base del monolito (sin `/api`) |
-| `DISIS_DISPATCH_SHARED_SECRET` | Secreto compartido con el monolito |
-
----
-
 ## Frontend (Next.js)
 
 | Campo | Valor |
