@@ -1,0 +1,23 @@
+# PostgreSQL exclusivo para desarrollo MARFYL (no usar la BD de DISIS).
+# Puerto 5433 para no chocar con otro Postgres en 5432.
+services:
+  marfyl-postgres:
+    image: postgres:16-alpine
+    container_name: marfyl-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: marfyl
+      POSTGRES_PASSWORD: marfyl_dev
+      POSTGRES_DB: marfyl_db
+    ports:
+      - '5433:5432'
+    volumes:
+      - marfyl_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U marfyl -d marfyl_db']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  marfyl_pg_data:

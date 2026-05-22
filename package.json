@@ -15,7 +15,10 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "type-check": "pnpm --recursive type-check",
     "clean": "pnpm --recursive clean",
-    "smoke:prod": "node scripts/smoke-production.mjs"
+    "smoke:prod": "node scripts/smoke-production.mjs",
+    "db:docker": "docker compose -f docker-compose.marfyl.yml up -d",
+    "db:docker:down": "docker compose -f docker-compose.marfyl.yml down",
+    "db:setup": "pnpm --filter @marfyl/backend exec prisma generate && pnpm --filter @marfyl/backend exec prisma migrate deploy && pnpm --filter @marfyl/backend prisma:seed"
   },
   "keywords": [
     "marfyl",

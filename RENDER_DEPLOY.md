@@ -1,6 +1,8 @@
 # Despliegue en Render — MARFYL
 
-Dos **Web Services** (backend NestJS + frontend Next.js) y una **PostgreSQL**.
+Dos **Web Services** (backend NestJS + frontend Next.js) y una **PostgreSQL nueva**.
+
+> **No** enlaces la base de datos que usa DISIS. Crea `marfyl-db` (u otro nombre) y usa solo esa URL en MARFYL. Ver [docs/DATABASE.md](./docs/DATABASE.md).
 
 ## Backend (NestJS)
 
@@ -14,7 +16,7 @@ Dos **Web Services** (backend NestJS + frontend Next.js) y una **PostgreSQL**.
 
 | Variable | Descripción |
 |----------|-------------|
-| `DATABASE_URL` | PostgreSQL (Internal URL de Render) |
+| `DATABASE_URL` | PostgreSQL **dedicada MARFYL** (Internal URL de Render; no la de DISIS) |
 | `JWT_SECRET` | Clave segura para JWT |
 | `NODE_ENV` | `production` |
 | `FRONTEND_URL` | URL pública del frontend, ej. `https://marfyl-frontend.onrender.com` |

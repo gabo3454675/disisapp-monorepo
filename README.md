@@ -2,10 +2,12 @@
 
 Plataforma SaaS multi-tenant: **backend** (NestJS + Prisma) y **frontend** (Next.js).
 
+Raíz del proyecto: carpeta **`marfyl project`**.
+
 ## Estructura
 
 ```
-MARFYL/
+marfyl project/
 ├── backend/          @marfyl/backend
 ├── frontend/         @marfyl/frontend
 ├── docs/             documentación activa + docs/archive (histórico)
@@ -18,26 +20,24 @@ MARFYL/
 
 - Node.js >= 18
 - pnpm >= 8 (`corepack enable` o `npx pnpm@9`)
-- PostgreSQL
+- PostgreSQL **propia** (no la de DISIS) — ver [docs/DATABASE.md](./docs/DATABASE.md)
+
+## Base de datos (distinta a DISIS)
+
+```bash
+pnpm install
+pnpm db:docker
+copy backend\.env.example backend\.env
+# DATABASE_URL con puerto 5433 (ver .env.example)
+pnpm db:setup
+```
 
 ## Inicio rápido
 
 ```bash
-pnpm install
-
-# Backend
-copy backend\.env.example backend\.env
-cd backend
-pnpm exec prisma generate
-pnpm exec prisma migrate dev
-pnpm prisma:seed   # opcional
-
-# Frontend
 copy frontend\.env.example frontend\.env.local
 # NEXT_PUBLIC_API_URL=http://localhost:3001/api
 
-# Desde la raíz
-cd ..
 pnpm dev
 ```
 
@@ -52,29 +52,15 @@ pnpm dev
 |--------|-------------|
 | `pnpm dev` | Backend + frontend en paralelo |
 | `pnpm build` | Compila ambos |
-| `pnpm smoke:prod` | Health check contra API (variable `SMOKE_API_URL`) |
+| `pnpm db:docker` | Postgres solo MARFYL (puerto 5433) |
+| `pnpm db:setup` | Migraciones + seed |
+| `pnpm smoke:prod` | Health check API (`SMOKE_API_URL`) |
 
 ## Despliegue
 
 Ver [RENDER_DEPLOY.md](./RENDER_DEPLOY.md) y [render.yaml](./render.yaml).
 
-## Renombrar carpeta del repo
+## Separación de DISIS
 
-Si la carpeta local aún se llama `disisapp-monorepo`, cierra Cursor y ejecuta:
-
-```powershell
-cd "c:\Users\glong\Desktop\MARFYL-RESTRUCTURACION"
-Rename-Item -LiteralPath "disisapp-monorepo" -NewName "MARFYL"
-```
-
-Luego abre `MARFYL` como workspace.
-
-## Migración desde DISIS
-
-Si tenías tablas `disis_*` o `vehicle_inspections`, aplica migraciones:
-
-```bash
-cd backend && pnpm exec prisma migrate deploy
-```
-
-La migración `20260521120000_remove_legacy_disis_davean` las elimina de la base de datos.
+- Usa una `DATABASE_URL` **nueva** en `backend/.env` (nunca la de DISIS).
+- El backend bloquea URLs que parezcan la base legacy de DISIS al arrancar.

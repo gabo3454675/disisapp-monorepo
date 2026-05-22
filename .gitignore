@@ -17,6 +17,7 @@ out/
 .DS_Store
 *.pem
 .env
+.env.local
 .env.txt
 .env.local
 .env.development.local
