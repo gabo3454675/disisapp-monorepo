@@ -1,0 +1,69 @@
+{
+  "version": "2026-seniat",
+  "description": "Calendario tributario Venezuela: vencimiento IVA segun terminacion RIF (ultimo digito). Contribuyente especial: obligaciones quincenales.",
+  "terminacionRifIvaOrdinario": {
+    "0": 10,
+    "1": 11,
+    "2": 12,
+    "3": 13,
+    "4": 14,
+    "5": 15,
+    "6": 16,
+    "7": 17,
+    "8": 18,
+    "9": 19
+  },
+  "obligations": [
+    {
+      "code": "IVA_MENSUAL",
+      "name": "Declaracion y pago IVA (mensual)",
+      "taxpayerTypes": ["ORDINARIO", "FORMAL"],
+      "periodicity": "MENSUAL",
+      "dueMonthOffset": 1,
+      "rulesByRifDigit": true
+    },
+    {
+      "code": "IVA_Q1",
+      "name": "IVA 1ra quincena (contribuyente especial)",
+      "taxpayerTypes": ["ESPECIAL"],
+      "periodicity": "QUINCENAL",
+      "fortnight": 1,
+      "dueDayOfMonth": 15,
+      "dueMonthOffset": 0
+    },
+    {
+      "code": "IVA_Q2",
+      "name": "IVA 2da quincena (contribuyente especial)",
+      "taxpayerTypes": ["ESPECIAL"],
+      "periodicity": "QUINCENAL",
+      "fortnight": 2,
+      "dueDayOfMonth": 28,
+      "dueMonthOffset": 0
+    },
+    {
+      "code": "RETENCIONES_IVA",
+      "name": "Retenciones IVA practicadas (agente)",
+      "taxpayerTypes": ["ESPECIAL", "ORDINARIO", "FORMAL"],
+      "periodicity": "MENSUAL",
+      "dueMonthOffset": 1,
+      "rulesByRifDigit": true,
+      "requiresWithholdingAgent": true
+    },
+    {
+      "code": "IGTF",
+      "name": "Declaracion IGTF",
+      "taxpayerTypes": ["ORDINARIO", "ESPECIAL", "FORMAL"],
+      "periodicity": "MENSUAL",
+      "dueMonthOffset": 1,
+      "rules": [{ "rifDigitMin": 0, "rifDigitMax": 9, "dueDayOfMonth": 20 }]
+    },
+    {
+      "code": "ISLR_ANTICIPO",
+      "name": "Anticipo ISLR (estimado)",
+      "taxpayerTypes": ["ORDINARIO", "FORMAL"],
+      "periodicity": "MENSUAL",
+      "dueMonthOffset": 1,
+      "rules": [{ "rifDigitMin": 0, "rifDigitMax": 4, "dueDayOfMonth": 25 }]
+    }
+  ]
+}
