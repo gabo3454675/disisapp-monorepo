@@ -46,6 +46,12 @@ Clases utilitarias: `dm-app-shell`, `dm-surface`, `dm-zone-fiscal`, `dm-zone-ass
 
 Tokens: `frontend/src/lib/design/marfyl-palettes.ts` y variables CSS `--dm-a-*` / `--dm-b-*` en `globals.css`.
 
+## Design system (ui-ux-pro-max)
+
+- **Master:** `design-system/marfyl/MASTER.md`
+- **Overrides por página:** `design-system/marfyl/pages/` (dashboard, expenses, pos, …)
+- **Componentes admin:** `frontend/src/components/admin/` (`AdminPageShell`, `AdminCard`, `AdminChartCard`, `AdminStatCard`)
+
 ## Tema por defecto
 
 Modo oscuro activo por defecto (alineado con Dark Materials). El usuario puede cambiar a claro con el toggle de tema.
